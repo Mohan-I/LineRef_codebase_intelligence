@@ -1,4 +1,6 @@
-# LineRef
+![LineRef banner](banner.png)
+
+# LineRef - Codebase Intelligence
 
 LineRef is a codebase intelligence workspace for grounded Q&A over source repositories. It combines structure-aware chunking, hybrid lexical retrieval (BM25-style + symbol boost), optional vector fusion, and line-level citations.
 
