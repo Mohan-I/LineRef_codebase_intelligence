@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: lineref-backend
+  datasource:
+    url: jdbc:h2:file:./.data/lineref;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  h2:
+    console:
+      enabled: false
+
+server:
+  port: 8080
+
+lineref:
+  security:
+    jwt-secret: ${LINEREF_JWT_SECRET:change-me-in-prod-change-me-in-prod-32-bytes}
+    jwt-expiry-seconds: 43200
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-2.5-flash}
+    embedding-model: ${GEMINI_EMBEDDING_MODEL:text-embedding-004}
+  ingestion:
+    max-file-size-bytes: 524288
+    max-files: 4000
+  retrieval:
+    default-top-k: 8
+    default-vector-weight: 0.55
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:lineref}
+    username: ${POSTGRES_USER:lineref}
+    password: ${POSTGRES_PASSWORD:lineref}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
